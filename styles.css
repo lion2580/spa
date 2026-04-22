@@ -1,0 +1,2348 @@
+/* ========================================
+   🔥 RESET GLOBAL
+======================================== */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family: 'Poppins', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+/* ========================================
+   🌿 VARIABLES · ESTILO SPA RELAJANTE
+======================================== */
+:root{
+  --spa-bg: #fdfafc;
+  --spa-card: #ffffff;
+
+  --spa-primary: #c8a2c8; /* lavanda */
+  --spa-secondary: #f3c6d3; /* rosa suave */
+  --spa-accent: #a8d5ba; /* verde salvia */
+
+  --spa-text: #4b4453;
+  --spa-subtext: #7a7280;
+
+  --spa-radius: 20px;
+  --spa-shadow: 0 10px 30px rgba(0,0,0,0.05);
+
+  --spa-gradient: linear-gradient(135deg, #f3c6d3, #c8a2c8);
+}
+
+/* ========================================
+   🌿 RESET SUAVE
+======================================== */
+body{
+  margin:0;
+  font-family: 'Segoe UI', sans-serif;
+  background: var(--spa-bg);
+  color: var(--spa-text);
+  overflow-x:hidden; /* 🔥 evita scroll horizontal */
+}
+
+/* ========================================
+   🌿 CONTENEDOR GENERAL
+======================================== */
+section{
+  padding: 80px 20px;
+}
+
+/* ========================================
+   🌿 TÍTULOS
+======================================== */
+h1,h2,h3{
+  margin:0;
+  font-weight:600;
+  letter-spacing:0.5px;
+}
+
+h2{
+  font-size:2rem;
+  margin-bottom:10px;
+}
+
+p{
+  color: var(--spa-subtext);
+  line-height:1.6;
+}
+
+/* ========================================
+   🌿 BOTONES SPA
+======================================== */
+.btn{
+  display:inline-block;
+  padding:12px 26px;
+  border-radius:50px;
+  background: var(--spa-gradient);
+  color:white;
+  text-decoration:none;
+  font-size:14px;
+  transition: all .3s ease;
+  box-shadow: 0 5px 15px rgba(200,162,200,0.3);
+}
+
+.btn:hover{
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(200,162,200,0.4);
+}
+
+/* BOTÓN SECUNDARIO */
+.btn-outline{
+  background:transparent;
+  border:1px solid var(--spa-primary);
+  color: var(--spa-primary);
+}
+
+.btn-outline:hover{
+  background: var(--spa-primary);
+  color:white;
+}
+
+/* ========================================
+   📍 NAVBAR · SPA ELEGANTE
+======================================== */
+.nav{
+  position:fixed;
+  top:0;
+  width:100%;
+  z-index:1000;
+
+  background: rgba(255,255,255,0.75);
+  backdrop-filter: blur(10px);
+
+  border-bottom:1px solid rgba(0,0,0,0.05);
+}
+
+/* CONTENEDOR */
+.nav-container{
+  max-width:1100px;
+  margin:auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:15px 20px;
+}
+
+/* LOGO */
+.logo{
+  font-size:1.2rem;
+  font-weight:600;
+  color: var(--spa-text);
+}
+
+.logo span{
+  color: var(--spa-primary);
+}
+
+/* LINKS */
+.nav-links{
+  display:flex;
+  gap:25px;
+}
+
+.nav-links a{
+  text-decoration:none;
+  font-size:14px;
+  color: var(--spa-subtext);
+  position:relative;
+  transition:.3s;
+}
+
+/* EFECTO SUAVE */
+.nav-links a::after{
+  content:"";
+  position:absolute;
+  bottom:-5px;
+  left:0;
+  width:0%;
+  height:2px;
+  background: var(--spa-primary);
+  transition:.3s;
+}
+
+.nav-links a:hover{
+  color: var(--spa-text);
+}
+
+.nav-links a:hover::after{
+  width:100%;
+}
+
+/* BOTÓN NAV */
+.btn-nav{
+  padding:8px 18px;
+  border-radius:30px;
+  background: var(--spa-gradient);
+  color:white;
+  text-decoration:none;
+  font-size:13px;
+  transition:.3s;
+  box-shadow: 0 5px 15px rgba(200,162,200,0.3);
+}
+
+.btn-nav:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(200,162,200,0.4);
+}
+
+/* ========================================
+   📱 RESPONSIVE
+======================================== */
+@media (max-width:768px){
+
+  .nav-container{
+    flex-wrap:wrap;
+    gap:12px;
+  }
+
+  .nav-links{
+    width:100%;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:15px;
+  }
+
+  .btn-nav{
+    width:100%;
+    text-align:center;
+  }
+}
+
+/* ========================================
+   🌸 HERO SPA DE UÑAS
+======================================== */
+.hero{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+
+  background:
+    linear-gradient(rgba(255,255,255,0.65), rgba(255,255,255,0.9)),
+    url("https://images.unsplash.com/photo-1604654894610-df63bc536371"); /* 💅 manicura */
+    
+  background-size:cover;
+  background-position:center;
+}
+
+/* CONTENIDO */
+.hero-content{
+  max-width:600px;
+}
+
+/* BADGE */
+.hero-badge{
+  display:inline-block;
+  background: var(--spa-secondary);
+  color:white;
+  padding:6px 14px;
+  border-radius:20px;
+  font-size:12px;
+  margin-bottom:15px;
+}
+
+/* TÍTULO */
+.hero h1{
+  font-size:2.5rem;
+  margin-bottom:15px;
+  color: var(--spa-text);
+}
+
+/* TEXTO */
+.hero p{
+  margin-bottom:25px;
+}
+/* ========================================
+   📱 RESPONSIVE
+======================================== */
+@media (max-width:768px){
+
+  .hero{
+    padding: 140px 20px 80px;
+    min-height: auto;
+  }
+
+  .hero h1{
+    font-size: 2rem;
+  }
+
+  .hero p{
+    font-size: 0.95rem;
+  }
+
+  .hero-actions{
+    flex-direction: column;
+  }
+
+  .btn-primary,
+  .btn-secondary{
+    width: 100%;
+    text-align: center;
+  }
+
+}
+
+/* ========================================
+   ⚙️ CÓMO FUNCIONA · ESTILO SPA
+======================================== */
+.como-funciona{
+  background: linear-gradient(180deg, #fdfafc, #f8f4f9);
+  text-align:center;
+}
+
+/* TÍTULO */
+.titulo-seccion{
+  font-size:2rem;
+  margin-bottom:10px;
+  color: var(--spa-text);
+}
+
+/* SUBTÍTULO */
+.subtitulo{
+  max-width:500px;
+  margin:10px auto 50px;
+  font-size:14px;
+}
+
+/* CONTENEDOR PASOS */
+.proceso{
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+  gap:30px;
+}
+
+/* TARJETA PASO */
+.paso-pro{
+  background: var(--spa-card);
+  padding:30px 20px;
+  border-radius: var(--spa-radius);
+  box-shadow: var(--spa-shadow);
+  transition:.3s;
+  position:relative;
+}
+
+/* EFECTO HOVER SUAVE */
+.paso-pro:hover{
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+}
+
+/* CÍRCULO NÚMERO */
+.circulo{
+  width:45px;
+  height:45px;
+  margin:0 auto 15px;
+  border-radius:50%;
+  background: var(--spa-gradient);
+  color:white;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:600;
+  box-shadow: 0 5px 15px rgba(200,162,200,0.3);
+}
+
+/* TÍTULO PASO */
+.paso-pro h3{
+  font-size:1rem;
+  margin-bottom:8px;
+}
+
+/* TEXTO */
+.paso-pro p{
+  font-size:13px;
+}
+/* ========================================
+   📱 RESPONSIVE
+======================================== */
+
+@media (max-width:768px){
+
+  .proceso{
+    grid-template-columns:1fr;
+    gap:20px;
+  }
+
+  .proceso::before{
+    display:none;
+  }
+
+  .paso-pro{
+    padding:20px 15px;
+  }
+
+  .circulo{
+    width:45px;
+    height:45px;
+    font-size:1rem;
+  }
+
+}
+
+/* ========================================
+   🌟 BENEFICIOS · ESTILO SPA
+======================================== */
+.beneficios{
+  background: linear-gradient(180deg, #f9f4fb, #f3edf7); /* 🔥 fondo suave */
+  text-align:center;
+}
+
+/* GRID */
+.beneficios-grid{
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+  gap:25px;
+  margin-top:40px;
+}
+
+/* TARJETAS */
+.beneficio-card{
+  background: linear-gradient(180deg, #ffffff, #faf7fb);
+  padding:30px 20px;
+  border-radius: var(--spa-radius);
+  box-shadow: var(--spa-shadow);
+  transition:.3s;
+  position:relative;
+  overflow:hidden;
+}
+
+/* EFECTO HOVER */
+.beneficio-card:hover{
+  transform: translateY(-6px);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+}
+
+/* ICONO */
+.icono{
+  font-size:26px;
+  margin-bottom:15px;
+  display:inline-block;
+}
+
+/* TÍTULO */
+.beneficio-card h3{
+  font-size:1.05rem;
+  margin-bottom:8px;
+  color: var(--spa-text);
+}
+
+/* TEXTO */
+.beneficio-card p{
+  font-size:13px;
+}
+
+/* DETALLE DECORATIVO SUAVE */
+.beneficio-card::after{
+  content:"";
+  position:absolute;
+  width:100px;
+  height:100px;
+  background: var(--spa-secondary);
+  opacity:0.08;
+  border-radius:50%;
+  top:-30px;
+  right:-30px;
+}
+/* ========================================
+   📱 RESPONSIVE
+======================================== */
+
+@media (max-width:768px){
+
+  .beneficios{
+    padding:70px 15px;
+  }
+
+  .beneficios-grid{
+    grid-template-columns:1fr;
+    gap:18px;
+  }
+
+  .beneficio-card{
+    padding:25px 18px;
+  }
+
+}
+
+/* ========================================
+   📍 COBERTURA · ESTILO SPA
+======================================== */
+.cobertura{
+  background: linear-gradient(180deg, #fdfafc, #f6f1f8);
+  text-align:center;
+}
+
+/* CONTENEDOR */
+.cobertura-container{
+  max-width:700px;
+  margin:auto;
+}
+
+/* ZONAS */
+.zonas{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:12px;
+  margin:30px 0;
+}
+
+/* CHIP DE ZONA */
+.zonas span{
+  padding:8px 16px;
+  border-radius:50px;
+  background: #ffffff;
+  border:1px solid rgba(200,162,200,0.2);
+  font-size:13px;
+  color: var(--spa-text);
+  transition:.3s;
+}
+
+/* HOVER SUAVE */
+.zonas span:hover{
+  background: var(--spa-primary);
+  color:white;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(200,162,200,0.3);
+}
+
+/* NOTA */
+.nota{
+  font-size:13px;
+  margin-bottom:20px;
+}
+
+/* BOTÓN */
+.btn-cobertura{
+  display:inline-block;
+  padding:12px 24px;
+  border-radius:50px;
+  background: var(--spa-gradient);
+  color:white;
+  text-decoration:none;
+  font-size:14px;
+  transition:.3s;
+  box-shadow: 0 5px 15px rgba(200,162,200,0.3);
+}
+
+.btn-cobertura:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(200,162,200,0.4);
+}
+/* ========================================
+   📱 RESPONSIVE
+======================================== */
+
+@media (max-width:768px){
+
+  .cobertura{
+    padding:70px 15px;
+  }
+
+  .zonas{
+    gap:10px;
+  }
+
+  .zonas span{
+    font-size:0.8rem;
+    padding:8px 14px;
+  }
+
+  .nota{
+    font-size:0.85rem;
+  }
+
+  .btn-cobertura{
+    width:100%;
+    text-align:center;
+  }
+
+}
+
+/* ========================================
+   💅 SERVICIOS · ESTILO SPA PREMIUM
+======================================== */
+.servicios{
+  background: linear-gradient(180deg, #fdfafc, #f3edf7);
+  text-align:center;
+}
+
+/* GRID */
+.servicios-grid{
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+  gap:25px;
+  margin-top:40px;
+}
+
+/* CARD */
+.card-servicio{
+  background: #ffffff;
+  padding:30px 20px;
+  border-radius: var(--spa-radius);
+  box-shadow: var(--spa-shadow);
+  transition:.3s;
+  cursor:pointer;
+  position:relative;
+  overflow:hidden;
+  border:1px solid rgba(200,162,200,0.15);
+}
+
+/* EFECTO HOVER */
+.card-servicio:hover{
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+}
+
+/* ICONO */
+.card-servicio .icono{
+  font-size:28px;
+  margin-bottom:15px;
+}
+
+/* TÍTULO */
+.card-servicio h3{
+  font-size:1.1rem;
+  margin-bottom:8px;
+  color: var(--spa-text);
+}
+
+/* TEXTO */
+.card-servicio p{
+  font-size:13px;
+}
+
+/* EFECTO BRILLO SUAVE (ANTES BRUSCO) */
+.card-servicio::after{
+  content:"";
+  position:absolute;
+  width:140px;
+  height:140px;
+  background: radial-gradient(circle, #b57edc, transparent 70%);
+  opacity:0;
+  border-radius:50%;
+  top:-50px;
+  right:-50px;
+
+  transform: scale(0.7);
+  transition: opacity 0.6s ease, transform 0.7s ease;
+}
+
+.card-servicio:hover::after{
+  opacity:0.28; /* 🔥 más presencia */
+  transform: scale(1);
+}
+/* EFECTO ON CLICK (ONDA SUAVE) */
+.card-servicio::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius: inherit;
+  background: radial-gradient(circle, rgba(181,126,220,0.25), transparent 70%);
+  opacity:0;
+  transform: scale(0.5);
+  transition: opacity 0.3s ease, transform 0.4s ease;
+}
+
+/* SE ACTIVA AL PRESIONAR */
+.card-servicio:active::before{
+  opacity:1;
+  transform: scale(1);
+}
+/* ========================================
+   ✨ INTERACCIÓN PREMIUM · CARDS
+======================================== */
+
+/* CURSOR MÁS EXPRESIVO */
+.card-servicio{
+  cursor: pointer;
+}
+
+/* EFECTO HOVER (ya lo tienes, lo reforzamos un poco) */
+.card-servicio:hover{
+  transform: translateY(-8px) scale(1.02);
+}
+
+/* EFECTO CLICK (PRESIÓN REAL) */
+.card-servicio:active{
+  transform: scale(0.97);
+  box-shadow: 0 8px 15px rgba(0,0,0,0.08);
+}
+
+/* TRANSICIÓN MÁS SUAVE GLOBAL */
+.card-servicio{
+  transition: 
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+/* ========================================
+   📱 RESPONSIVE
+======================================== */
+
+@media (max-width:768px){
+
+  .servicios{
+    padding:80px 15px;
+  }
+
+  .servicios-grid{
+    grid-template-columns:1fr;
+    gap:18px;
+  }
+
+  .card-servicio{
+    padding:20px;
+  }
+
+  .card-servicio p{
+    font-size:0.9rem;
+  }
+
+}
+
+/* ========================================
+   📸 CARRUSEL · ESTILO SPA PREMIUM
+======================================== */
+.carrusel{
+  background: linear-gradient(180deg, #fdfafc, #f3edf7);
+  text-align:center;
+}
+
+/* CONTENEDOR */
+.carrusel-container{
+  position:relative;
+  overflow:hidden;
+  margin-top:40px;
+}
+
+/* TRACK */
+.carrusel-track{
+  display:flex;
+  gap:20px;
+  transition: transform 0.4s ease;
+  will-change: transform;
+}
+
+/* ITEM */
+.slide-item{
+  min-width:280px;
+  border-radius:20px;
+  overflow:hidden;
+  position:relative;
+  flex-shrink:0;
+  box-shadow: var(--spa-shadow);
+}
+
+/* IMAGEN */
+.slide{
+  width:100%;
+  height:320px;
+  object-fit:cover;
+  display:block;
+  transition: transform 0.5s ease;
+}
+
+/* ZOOM SUAVE */
+.slide-item:hover .slide{
+  transform: scale(1.05);
+}
+
+/* OVERLAY */
+.overlay{
+  position:absolute;
+  inset:0;
+  background: linear-gradient(to top, rgba(0,0,0,0.5), transparent);
+  display:flex;
+  align-items:flex-end;
+  padding:15px;
+  opacity:0;
+  transition: opacity 0.4s ease;
+}
+
+.slide-item:hover .overlay{
+  opacity:1;
+}
+
+/* TEXTO */
+.overlay span{
+  color:white;
+  font-size:14px;
+}
+
+/* ========================================
+   🎬 BOTONES CARRUSEL · SPA
+======================================== */
+
+.btn-carrusel{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+
+  width:45px;
+  height:45px;
+
+  border-radius:50%;
+
+  background: rgba(255,255,255,0.9);
+  border:1px solid rgba(200,162,200,0.3);
+
+  color: var(--spa-primary);
+  font-size:1.4rem;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  cursor:pointer;
+
+  z-index:10;
+
+  transition: all 0.25s ease;
+
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+/* POSICIONES */
+.btn-carrusel.prev{
+  left:-20px;
+}
+
+.btn-carrusel.next{
+  right:-20px;
+}
+
+/* HOVER */
+.btn-carrusel:hover{
+  background: var(--spa-gradient);
+  color:white;
+
+  transform: translateY(-50%) scale(1.1);
+}
+
+/* CLICK */
+.btn-carrusel:active{
+  transform: translateY(-50%) scale(0.95);
+}
+
+.btn-carrusel:hover{
+  background: var(--spa-primary);
+  color:white;
+}
+
+/* POSICIÓN */
+.prev{ left:10px; }
+.next{ right:10px; }
+/* ========================================
+   📱 RESPONSIVE
+======================================== */
+
+@media (max-width:768px){
+
+  .slide-item{
+    min-width:75%;
+  }
+
+  .slide{
+    height:220px;
+  }
+
+  .carrusel-container{
+    padding:25px 10px;
+  }
+
+  .btn-carrusel{
+    padding:10px;
+  }
+    .btn-carrusel.prev{
+    left:5px;
+  }
+
+  .btn-carrusel.next{
+    right:5px;
+  }
+
+  .btn-carrusel{
+    width:38px;
+    height:38px;
+    font-size:1.2rem;
+  }
+
+}
+
+@media (max-width:480px){
+
+  .slide-item{
+    min-width:85%;
+  }
+
+  .slide{
+    height:200px;
+  }
+
+}
+
+/* ========================================
+   🚀 CTA FINAL · ESTILO SPA PREMIUM
+======================================== */
+.cta-final{
+  background: linear-gradient(135deg, #f3edf7, #fdfafc);
+  text-align:center;
+}
+
+/* CONTENEDOR */
+.cta-container{
+  max-width:600px;
+  margin:auto;
+}
+
+/* TÍTULO */
+.cta-final h2{
+  font-size:2rem;
+  margin-bottom:15px;
+  color: var(--spa-text);
+}
+
+/* TEXTO */
+.cta-final p{
+  margin-bottom:30px;
+}
+
+/* BOTONES */
+.cta-botones{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:15px;
+}
+
+/* BOTÓN PRINCIPAL */
+.btn-cta{
+  padding:14px 28px;
+  border-radius:50px;
+  background: var(--spa-gradient);
+  color:white;
+  text-decoration:none;
+  font-size:14px;
+  transition:.3s;
+  box-shadow: 0 8px 20px rgba(200,162,200,0.3);
+}
+
+.btn-cta:hover{
+  transform: translateY(-3px);
+  box-shadow: 0 12px 25px rgba(200,162,200,0.4);
+}
+
+/* BOTÓN SECUNDARIO */
+.btn-cta-sec{
+  padding:14px 28px;
+  border-radius:50px;
+  background:white;
+  color: var(--spa-primary);
+  text-decoration:none;
+  font-size:14px;
+  border:1px solid rgba(200,162,200,0.3);
+  transition:.3s;
+}
+
+.btn-cta-sec:hover{
+  background: var(--spa-primary);
+  color:white;
+}
+/* ========================================
+   📱 RESPONSIVE
+======================================== */
+
+@media (max-width:768px){
+
+  .cta-final{
+    padding:90px 15px;
+  }
+
+  .cta-botones{
+    flex-direction:column;
+  }
+
+  .btn-cta,
+  .btn-cta-sec{
+    width:100%;
+    text-align:center;
+  }
+
+}
+
+/* ========================================
+   💬 TESTIMONIOS · SPA PREMIUM
+======================================== */
+.testimonios{
+  background: linear-gradient(180deg, #fdfafc, #f3edf7);
+  text-align:center;
+}
+
+/* GRID */
+.testimonios-wrapper{
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+  gap:25px;
+  margin-top:40px;
+}
+
+/* CARD */
+.testimonio-card{
+  background:#ffffff;
+  padding:25px;
+  border-radius: var(--spa-radius);
+  box-shadow: var(--spa-shadow);
+  text-align:left;
+  position:relative;
+  transition:.3s;
+}
+
+/* HOVER SUAVE */
+.testimonio-card:hover{
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+}
+
+/* TEXTO */
+.testimonio-card p{
+  font-size:14px;
+  margin-bottom:20px;
+}
+
+/* CLIENTE */
+.cliente{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  font-size:13px;
+}
+
+/* NOMBRE */
+.cliente strong{
+  color: var(--spa-text);
+}
+
+/* ESTRELLAS */
+.cliente span{
+  color:#f5b301;
+}
+
+/* DETALLE DECORATIVO */
+.testimonio-card::after{
+  content:"“";
+  position:absolute;
+  top:10px;
+  right:15px;
+  font-size:40px;
+  color: var(--spa-primary);
+  opacity:0.15;
+}
+/* ========================================
+   📱 RESPONSIVE
+======================================== */
+
+@media (max-width:768px){
+
+  .testimonio-card{
+    min-width:85%;
+  }
+
+}
+
+/* ========================================
+   📱 REDES · SPA LIMPIO Y ELEGANTE
+======================================== */
+.redes{
+  background: linear-gradient(180deg, #fdfafc, #f3edf7);
+  text-align:center;
+}
+
+/* GRID */
+.redes-grid{
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+  gap:25px;
+  margin-top:40px;
+}
+
+/* CARD BASE */
+.red-card{
+  background:#ffffff;
+  padding:30px 20px;
+  border-radius: var(--spa-radius);
+  box-shadow: var(--spa-shadow);
+  text-decoration:none;
+  color: var(--spa-text);
+  position:relative;
+  overflow:hidden;
+  transition: 
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    color 0.3s ease;
+}
+
+/* HOVER GENERAL */
+.red-card:hover{
+  transform: translateY(-6px);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+  color:white;
+}
+
+/* ========================================
+   🎨 CAPA DE COLOR (SUAVE Y PRO)
+======================================== */
+.red-card::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  transform: translateY(100%);
+  transition: transform 0.45s ease;
+  z-index:0;
+}
+
+/* ACTIVACIÓN */
+.red-card:hover::before{
+  transform: translateY(0);
+}
+
+/* COLORES POR RED */
+.instagram::before{
+  background: linear-gradient(135deg, #f9a8d4, #c084fc);
+}
+
+.tiktok::before{
+  background: linear-gradient(135deg, #67e8f9, #111827);
+}
+
+.whatsapp::before{
+  background: linear-gradient(135deg, #86efac, #22c55e);
+}
+
+/* CONTENIDO ENCIMA */
+.red-card *{
+  position:relative;
+  z-index:1;
+}
+
+/* ICONO */
+.red-card .icono{
+  font-size:28px;
+  margin-bottom:10px;
+  transition: transform 0.3s ease;
+}
+
+/* MICRO INTERACCIÓN */
+.red-card:hover .icono{
+  transform: scale(1.1);
+}
+
+/* TEXTO */
+.red-card h3{
+  margin-bottom:5px;
+}
+
+.red-card p{
+  font-size:13px;
+}
+/* ========================================
+   📱 RESPONSIVE
+======================================== */
+
+@media (max-width:768px){
+
+  .redes{
+    padding:70px 15px;
+  }
+
+  .redes-grid{
+    grid-template-columns:1fr;
+    gap:18px;
+  }
+
+  .red-card{
+    padding:25px 18px;
+  }
+
+}
+
+/* ========================================
+   🦶 FOOTER · SPA PREMIUM
+======================================== */
+.footer{
+  background: #ffffff;
+  border-top:1px solid rgba(0,0,0,0.05);
+  padding-top:60px;
+}
+
+/* CONTENEDOR */
+.footer-container{
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+  gap:30px;
+  max-width:1100px;
+  margin:auto;
+  padding:0 20px 40px;
+}
+
+/* MARCA */
+.footer-brand h3{
+  color: var(--spa-text);
+  margin-bottom:10px;
+}
+
+.footer-brand p{
+  font-size:13px;
+}
+
+/* TITULOS */
+.footer h4{
+  font-size:14px;
+  margin-bottom:10px;
+  color: var(--spa-primary);
+}
+
+/* LINKS */
+.footer-links a{
+  display:block;
+  text-decoration:none;
+  color: var(--spa-subtext);
+  font-size:13px;
+  margin-bottom:6px;
+  transition:.3s;
+}
+
+.footer-links a:hover{
+  color: var(--spa-primary);
+}
+
+/* INFO */
+.footer-info p{
+  font-size:13px;
+  margin-bottom:6px;
+}
+
+/* BOTTOM */
+.footer-bottom{
+  border-top:1px solid rgba(0,0,0,0.05);
+  text-align:center;
+  padding:15px;
+  font-size:12px;
+  color: var(--spa-subtext);
+}
+
+/* ========================================
+   📱 RESPONSIVE
+======================================== */
+
+@media (max-width:768px){
+
+  .footer{
+    padding:60px 15px 25px;
+  }
+
+  .footer-container{
+    gap:25px;
+    text-align:center;
+  }
+
+}
+
+
+/* ========================================
+   🔔 TOAST · SPA ELEGANTE
+======================================== */
+.toast{
+  position:fixed;
+  bottom:30px;
+  left:50%;
+  transform:translateX(-50%) translateY(15px);
+
+  background: rgba(255,255,255,0.9);
+  color: var(--spa-text);
+
+  padding:12px 22px;
+  border-radius:50px;
+
+  font-size:0.85rem;
+  font-weight:500;
+
+  border:1px solid rgba(200,162,200,0.25);
+
+  backdrop-filter: blur(10px);
+
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+
+  opacity:0;
+  pointer-events:none;
+
+  transition: 
+    opacity 0.4s ease,
+    transform 0.4s ease;
+
+  z-index:99999;
+}
+
+/* ✨ ACTIVO */
+.toast.show{
+  opacity:1;
+  transform:translateX(-50%) translateY(0);
+}
+
+/* ========================================
+   🎨 VARIANTES
+======================================== */
+
+/* ✅ ÉXITO */
+.toast.success{
+  border-color: rgba(34,197,94,0.5);
+  box-shadow:
+    0 0 15px rgba(34,197,94,0.4),
+    0 10px 25px rgba(0,0,0,0.4);
+}
+
+/* ❌ ERROR */
+.toast.error{
+  border-color: rgba(239,68,68,0.5);
+  box-shadow:
+    0 0 15px rgba(239,68,68,0.4),
+    0 10px 25px rgba(0,0,0,0.4);
+}
+
+/* ⚠️ INFO */
+.toast.info{
+  border-color: rgba(168,85,255,0.5);
+}
+.toast::before{
+  content:"✔";
+  margin-right:8px;
+  color: var(--spa-primary);
+  font-size:0.9rem;
+}
+
+
+/* ========================================
+   🧾 MODAL BASE
+======================================== */
+
+.modal{
+  position:fixed;
+  inset:0;
+
+  display:none;
+  justify-content:center;
+  align-items:center;
+
+  padding:20px;
+
+  background: rgba(255,255,255,0.6);
+  backdrop-filter: blur(6px);
+
+  z-index:99999;
+}
+
+/* ========================================
+   📦 CONTENIDO MODAL
+======================================== */
+
+.modal-content{
+  position:relative;
+  z-index:2;
+
+  width:100%;
+  max-width:500px;
+
+  max-height:90vh;
+  overflow-y:auto;
+
+  background:#ffffff;
+  border-radius: var(--spa-radius);
+
+  padding:25px 20px;
+
+  box-shadow: var(--spa-shadow);
+
+  animation: modalEntrada 0.35s ease;
+}
+
+/* SCROLL */
+.modal-content::-webkit-scrollbar{
+  width:6px;
+}
+
+.modal-content::-webkit-scrollbar-thumb{
+  background: rgba(200,162,200,0.3);
+  border-radius:10px;
+}
+
+/* ANIMACIÓN */
+@keyframes modalEntrada{
+  from{
+    opacity:0;
+    transform: translateY(20px) scale(0.96);
+  }
+  to{
+    opacity:1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* TÍTULOS */
+.modal-content h2{
+  font-size:1.4rem;
+  margin-bottom:10px;
+  color: var(--spa-text);
+}
+
+/* ========================================
+   🧾 LISTA SERVICIOS
+======================================== */
+
+.lista-servicios{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  margin:20px 0;
+}
+
+.lista-servicios div{
+  padding:14px 16px;
+  border-radius:14px;
+
+  background:#ffffff;
+  border:1px solid rgba(200,162,200,0.2);
+
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+
+  cursor:pointer;
+  transition:0.25s;
+}
+
+.lista-servicios div:hover{
+  transform: translateY(-2px);
+  border-color: var(--spa-primary);
+  box-shadow: 0 8px 20px rgba(200,162,200,0.15);
+}
+
+.lista-servicios div span{
+  font-size:0.9rem;
+  color: var(--spa-text);
+}
+
+.lista-servicios div strong{
+  font-size:0.9rem;
+  color: var(--spa-primary);
+}
+
+.lista-servicios div.activo{
+  background: rgba(200,162,200,0.12);
+  border-color: var(--spa-primary);
+}
+
+.lista-servicios div.activo::after{
+  content:"✔";
+  font-size:0.8rem;
+  color: var(--spa-primary);
+  margin-left:10px;
+}
+
+/* ========================================
+   📊 RESUMEN
+======================================== */
+
+.resumen{
+  margin-top:20px;
+  padding:15px;
+  border-radius:12px;
+  background: rgba(200,162,200,0.08);
+}
+
+.resumen-titulo{
+  font-size:0.9rem;
+  color: var(--spa-primary);
+  margin-bottom:8px;
+}
+
+#seleccionados li{
+  font-size:0.85rem;
+  margin-bottom:4px;
+  color: var(--spa-subtext);
+}
+
+/* ========================================
+   🔘 BOTONES
+======================================== */
+
+/* PRINCIPAL */
+.btn-modal{
+  display:block;
+  width:100%;
+  margin-top:20px;
+
+  padding:14px;
+  border-radius:50px;
+
+  background: var(--spa-gradient);
+  color:white;
+
+  text-align:center;
+  text-decoration:none;
+  font-weight:600;
+  font-size:0.95rem;
+  letter-spacing:0.3px;
+
+  cursor:pointer;
+
+  transition: all 0.25s ease;
+  box-shadow: 0 8px 20px rgba(200,162,200,0.3);
+}
+
+.btn-modal:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 12px 25px rgba(200,162,200,0.4);
+}
+
+.btn-modal:active{
+  transform: scale(0.97);
+}
+
+/* SECUNDARIO */
+.btn-secundario{
+  width:100%;
+  margin-top:10px;
+
+  padding:12px;
+  border-radius:50px;
+
+  background:#ffffff;
+  color: var(--spa-primary);
+
+  border:1px solid rgba(200,162,200,0.3);
+
+  font-size:0.9rem;
+  font-weight:500;
+
+  cursor:pointer;
+  transition: all 0.25s ease;
+}
+
+.btn-secundario:hover{
+  background: var(--spa-primary);
+  color:white;
+}
+
+.btn-secundario:active{
+  transform: scale(0.97);
+}
+
+/* BOTONES DE PAGO */
+.opciones-pago button{
+  flex:1;
+
+  padding:12px;
+  border-radius:50px;
+
+  background:#ffffff;
+  border:1px solid rgba(200,162,200,0.25);
+
+  color: var(--spa-text);
+
+  font-size:0.85rem;
+  font-weight:500;
+
+  cursor:pointer;
+  transition: all 0.25s ease;
+}
+
+.opciones-pago button:hover{
+  transform: translateY(-1px);
+  border-color: var(--spa-primary);
+}
+
+.opciones-pago button.activo{
+  background: var(--spa-gradient);
+  color:white;
+  border:none;
+
+  box-shadow: 0 8px 20px rgba(200,162,200,0.3);
+}
+/* ========================================
+   🛍️ CARRITO FLOTANTE · SPA
+======================================== */
+
+.carrito-flotante{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+
+  display:flex;
+  align-items:center;
+  gap:8px;
+
+  padding:10px 16px;
+  border-radius:50px;
+
+  background: var(--spa-gradient);
+  color:white;
+
+  font-size:0.9rem;
+  font-weight:500;
+
+  cursor:pointer;
+
+  box-shadow: 0 10px 25px rgba(200,162,200,0.3);
+
+  z-index:9999;
+
+  transition: all 0.3s ease;
+}
+
+.carrito-flotante:hover{
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 15px 30px rgba(200,162,200,0.4);
+}
+
+.carrito-flotante:active{
+  transform: scale(0.95);
+}
+
+/* CONTADOR */
+#contador{
+  background: rgba(255,255,255,0.25);
+  padding:3px 8px;
+  border-radius:20px;
+  font-size:0.75rem;
+}
+
+/* ========================================
+   🛍️ LISTA CARRITO · SPA PRO
+======================================== */
+
+.lista-carrito{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  margin:20px 0;
+  padding:0;
+}
+
+/* ITEM */
+.lista-carrito li{
+  list-style:none;
+
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+
+  padding:14px 16px;
+
+  background:#ffffff;
+  border-radius:14px;
+  border:1px solid rgba(200,162,200,0.2);
+
+  font-size:0.9rem;
+  color: var(--spa-text);
+
+  transition:0.25s;
+}
+
+/* HOVER */
+.lista-carrito li:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(200,162,200,0.15);
+}
+
+/* CONTENIDO INTERNO */
+.item-info{
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+}
+
+/* NOMBRE */
+.item-info span{
+  font-size:0.9rem;
+}
+
+/* PRECIO */
+.item-info strong{
+  color: var(--spa-primary);
+  font-size:0.85rem;
+}
+
+/* ========================================
+   💰 TOTAL
+======================================== */
+
+.total-carrito{
+  margin-top:15px;
+  padding:12px 16px;
+
+  background: rgba(200,162,200,0.1);
+  border-radius:12px;
+
+  font-size:1rem;
+  font-weight:600;
+  color: var(--spa-text);
+
+  text-align:right;
+}
+
+/* ========================================
+   ❌ BOTÓN ELIMINAR
+======================================== */
+
+.btn-eliminar{
+  flex-shrink:0;
+
+  width:26px;
+  height:26px;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  border-radius:50%;
+
+  background: rgba(200,162,200,0.15);
+  color: var(--spa-primary);
+
+  font-size:0.8rem;
+  font-weight:bold;
+
+  cursor:pointer;
+
+  transition: all 0.25s ease;
+}
+
+.btn-eliminar:hover{
+  background: #ff6b6b;
+  color:white;
+  transform: scale(1.1);
+}
+
+.btn-eliminar:active{
+  transform: scale(0.9);
+}
+/* ========================================
+   🛍️ MODAL CARRITO
+======================================== */
+
+/* SOLO TÍTULO DEL CARRITO */
+#modalCarrito .modal-content h2{
+  font-size:1.4rem;
+  margin-bottom:10px;
+  color: var(--spa-text);
+}
+
+/* MÉTODO DE PAGO */
+.metodo-pago{
+  margin-top:20px;
+  padding:15px;
+  border-radius:12px;
+  background: rgba(200,162,200,0.08);
+}
+
+/* TÍTULO PAGO */
+.pago-titulo{
+  font-size:0.9rem;
+  color: var(--spa-primary);
+  margin-bottom:10px;
+}
+
+/* BOTÓN CONTINUAR */
+#btnWhatsAppCarrito{
+  margin-top:20px;
+}
+
+
+/* ========================================
+   🧾 CHECKOUT · LAYOUT
+======================================== */
+
+.checkout-modal{
+  width:95%;
+  max-width:1000px;
+}
+
+.checkout-layout{
+  display:grid;
+  grid-template-columns: 1.3fr 0.7fr;
+  gap:35px;
+  margin-top:25px;
+  align-items:start;
+}
+
+/* ========================================
+   🧾 FORMULARIO PRO
+======================================== */
+
+/* INPUTS MÁS LIMPIOS */
+.grupo input,
+.grupo select,
+.grupo textarea{
+  padding:13px 14px;
+  border-radius:14px;
+
+  background:#ffffff;
+  border:1px solid rgba(200,162,200,0.2);
+
+  font-size:0.9rem;
+
+  transition: all 0.25s ease;
+}
+
+/* HOVER */
+.grupo input:hover,
+.grupo select:hover,
+.grupo textarea:hover{
+  border-color: rgba(200,162,200,0.4);
+}
+
+/* FOCUS */
+.grupo input:focus,
+.grupo select:focus,
+.grupo textarea:focus{
+  border-color: var(--spa-primary);
+  box-shadow: 0 0 0 3px rgba(200,162,200,0.12);
+}
+/* ========================================
+   🧾 FORMULARIO EN GRID PRO
+======================================== */
+
+.form-checkout{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:18px;
+}
+
+/* CAMPOS GRANDES */
+.grupo.full{
+  grid-column: 1 / -1;
+}
+/* ========================================
+   🔘 BOTÓN CONFIRMAR PRO
+======================================== */
+
+.btn-confirmar{
+  width:100%;
+  margin-top:10px;
+
+  padding:15px;
+  border-radius:50px;
+
+  background: var(--spa-gradient);
+  color:white;
+
+  font-size:1rem;
+  font-weight:600;
+
+  cursor:pointer;
+
+  transition: all 0.25s ease;
+  box-shadow: 0 10px 25px rgba(200,162,200,0.3);
+}
+
+/* HOVER */
+.btn-confirmar:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 15px 30px rgba(200,162,200,0.4);
+}
+
+/* CLICK */
+.btn-confirmar:active{
+  transform: scale(0.97);
+}
+/* ========================================
+   📊 RESUMEN DESTACADO
+======================================== */
+
+.checkout-resumen{
+  background:#ffffff;
+  border:1px solid rgba(200,162,200,0.25);
+
+  padding:22px;
+  border-radius:18px;
+
+  box-shadow: 0 12px 30px rgba(0,0,0,0.06);
+
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+/* TÍTULO */
+.checkout-resumen .resumen-titulo{
+  font-size:1.1rem;
+  font-weight:600;
+}
+
+/* TOTAL MÁS GRANDE */
+.total-resumen{
+  font-size:1.1rem;
+  font-weight:700;
+}
+/* SEPARACIÓN VISUAL */
+.checkout-form{
+  padding-right:10px;
+}
+
+.checkout-resumen{
+  margin-top:5px;
+}
+/* ========================================
+   📊 RESUMEN CHECKOUT
+======================================== */
+
+.checkout-resumen{
+  background:#ffffff;
+  border:1px solid rgba(200,162,200,0.2);
+
+  padding:20px;
+  border-radius:16px;
+
+  box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+/* TÍTULO SOLO PARA CHECKOUT */
+.checkout-resumen .resumen-titulo{
+  font-size:1rem;
+  font-weight:600;
+  color: var(--spa-text);
+}
+
+/* ITEMS */
+.item-resumen{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+
+  padding:8px 0;
+
+  font-size:0.9rem;
+  color: var(--spa-text);
+
+  border-bottom:1px solid rgba(0,0,0,0.04);
+}
+
+/* TOTAL */
+.total-resumen{
+  margin-top:10px;
+  padding-top:12px;
+
+  font-weight:600;
+  font-size:1rem;
+
+  text-align:right;
+  color: var(--spa-text);
+}
+
+/* ========================================
+   📝 MODAL ENCUESTA · SPA
+======================================== */
+
+.modal-encuesta{
+  max-width:420px;
+  text-align:center;
+}
+
+/* TÍTULO */
+.modal-encuesta h2{
+  font-size:1.3rem;
+  margin-bottom:10px;
+  color: var(--spa-text);
+}
+
+/* TEXTO */
+.encuesta-sub{
+  font-size:0.9rem;
+  color: var(--spa-subtext);
+  margin-bottom:20px;
+}
+
+/* ========================================
+   📝 OPCIONES ENCUESTA · SPA PRO
+======================================== */
+
+.opciones-encuesta{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  margin-top:15px;
+}
+
+/* BOTÓN */
+.opciones-encuesta button{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+
+  padding:12px 16px;
+  border-radius:14px;
+
+  background:#ffffff;
+  border:1px solid rgba(200,162,200,0.2);
+
+  font-size:0.9rem;
+  color: var(--spa-text);
+
+  cursor:pointer;
+  transition: all 0.25s ease;
+}
+
+/* TEXTO */
+.opciones-encuesta button span{
+  font-weight:500;
+}
+
+/* ICONO */
+.opciones-encuesta button::after{
+  content:"→";
+  font-size:0.9rem;
+  opacity:0.5;
+  transition:0.25s;
+}
+
+/* HOVER */
+.opciones-encuesta button:hover{
+  transform: translateY(-2px);
+  border-color: var(--spa-primary);
+  box-shadow: 0 8px 20px rgba(200,162,200,0.15);
+}
+
+/* HOVER ICONO */
+.opciones-encuesta button:hover::after{
+  transform: translateX(4px);
+  opacity:1;
+}
+
+/* ACTIVO */
+.opciones-encuesta button.activo{
+  background: var(--spa-gradient);
+  color:white;
+  border:none;
+}
+
+/* CLICK */
+.opciones-encuesta button:active{
+  transform: scale(0.97);
+}
+/* ========================================
+   💳 MODAL NEQUI · FINAL
+======================================== */
+
+/* CONTENEDOR */
+.pago-nequi{
+  max-width:380px;
+  text-align:center;
+}
+
+/* TÍTULO */
+.pago-nequi h2{
+  font-size:1.4rem;
+  margin-bottom:8px;
+  color: var(--spa-text);
+}
+
+/* TEXTO */
+.sub-pago{
+  font-size:0.9rem;
+  color: var(--spa-subtext);
+  margin:10px 0;
+  line-height:1.4;
+}
+
+/* NÚMERO */
+.numero-nequi{
+  margin:18px 0;
+  padding:16px;
+
+  font-size:1.3rem;
+  font-weight:600;
+  letter-spacing:1px;
+
+  border-radius:14px;
+
+  background:#ffffff;
+  border:1px solid rgba(200,162,200,0.3);
+
+  color: var(--spa-text);
+
+  box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+
+  cursor:pointer;
+  transition:0.25s;
+}
+
+/* HOVER */
+.numero-nequi:hover{
+  transform: scale(1.02);
+}
+
+/* TEXTO AUXILIAR */
+.numero-nequi::after{
+  content:"Toca para copiar";
+  display:block;
+  font-size:0.75rem;
+  margin-top:6px;
+  color: var(--spa-primary);
+  opacity:0.8;
+}
+
+/* ========================================
+   📋 CHECKLIST NEQUI · SPA PRO
+======================================== */
+
+.pasos-pago{
+  margin:15px 0;
+  padding:12px;
+
+  border-radius:14px;
+  background: rgba(200,162,200,0.08);
+
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+
+/* ITEM */
+.pasos-pago li{
+  display:flex;
+  align-items:center;
+  gap:10px;
+
+  padding:10px 12px;
+  border-radius:10px;
+
+  background:#ffffff;
+  border:1px solid rgba(200,162,200,0.15);
+
+  font-size:0.85rem;
+  color: var(--spa-text);
+
+  transition:0.25s;
+}
+
+/* ICONO CHECK */
+.pasos-pago li::before{
+  content:"✔";
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  width:20px;
+  height:20px;
+
+  border-radius:50%;
+
+  background: rgba(200,162,200,0.2);
+  color: var(--spa-primary);
+
+  font-size:0.7rem;
+  font-weight:bold;
+}
+
+/* HOVER */
+.pasos-pago li:hover{
+  transform: translateX(4px);
+  border-color: var(--spa-primary);
+}
+
+/* OPCIÓN ACTIVA (SI QUIERES USAR JS) */
+.pasos-pago li.activo{
+  background: rgba(200,162,200,0.15);
+  border-color: var(--spa-primary);
+}
+
+/* ========================================
+   🔘 BOTÓN SOLO PARA NEQUI
+======================================== */
+
+.pago-nequi .btn-confirmar{
+  width:100%;
+  margin-top:18px;
+
+  padding:14px;
+  border-radius:50px;
+
+  background: var(--spa-gradient);
+  color:white;
+
+  font-size:0.95rem;
+  font-weight:600;
+  letter-spacing:0.3px;
+
+  border:none;
+  cursor:pointer;
+
+  transition: all 0.25s ease;
+  box-shadow: 0 8px 20px rgba(200,162,200,0.3);
+}
+
+.pago-nequi .btn-confirmar:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 12px 25px rgba(200,162,200,0.4);
+}
+
+.pago-nequi .btn-confirmar:active{
+  transform: scale(0.97);
+}
+
+.pago-nequi .btn-confirmar::before{
+  content:"✔ ";
+}
+/* ========================================
+   ❌ BOTÓN CERRAR MODAL · SPA
+======================================== */
+
+.cerrar{
+  position:absolute;
+  top:12px;
+  right:12px;
+
+  width:34px;
+  height:34px;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  border-radius:50%;
+
+  background: rgba(200,162,200,0.15);
+  color: var(--spa-primary);
+
+  font-size:1rem;
+  font-weight:600;
+
+  cursor:pointer;
+
+  transition: all 0.25s ease;
+}
+
+/* HOVER */
+.cerrar:hover{
+  background: var(--spa-primary);
+  color:white;
+  transform: rotate(90deg) scale(1.1);
+}
+
+/* CLICK */
+.cerrar:active{
+  transform: scale(0.9);
+}
+/* ========================================
+   📱 MOBILE · SPA RESPONSIVE
+======================================== */
+
+@media (max-width:768px){
+
+  /* MODAL GENERAL */
+  .modal{
+    padding:10px;
+  }
+
+  .modal-content{
+    padding:20px 15px;
+    border-radius:18px;
+  }
+
+  /* ========================================
+     🧾 CHECKOUT
+  ======================================== */
+
+  .checkout-modal{
+    width:100%;
+    max-width:100%;
+  }
+
+  .checkout-layout{
+    grid-template-columns:1fr;
+    gap:20px;
+  }
+
+  /* FORMULARIO EN UNA COLUMNA */
+  .form-checkout{
+    grid-template-columns:1fr;
+  }
+
+  /* INPUTS MÁS GRANDES */
+  .grupo input,
+  .grupo select,
+  .grupo textarea{
+    font-size:1rem;
+    padding:14px;
+  }
+
+  /* BOTÓN */
+  .btn-confirmar{
+    font-size:1rem;
+    padding:16px;
+  }
+
+  /* ========================================
+     📊 RESUMEN
+  ======================================== */
+
+  .checkout-resumen{
+    padding:18px;
+  }
+
+  .item-resumen{
+    font-size:0.95rem;
+  }
+
+  .total-resumen{
+    font-size:1.1rem;
+  }
+
+  /* ========================================
+     📝 ENCUESTA
+  ======================================== */
+
+  .modal-encuesta{
+    width:100%;
+  }
+
+  .opciones-encuesta button{
+    font-size:0.95rem;
+    padding:14px;
+  }
+
+  /* ========================================
+     🛍️ CARRITO
+  ======================================== */
+
+  .carrito-flotante{
+    bottom:15px;
+    right:15px;
+    padding:10px 14px;
+    font-size:0.85rem;
+  }
+
+  /* LISTA */
+  .lista-carrito li{
+    padding:12px;
+  }
+
+  /* BOTÓN ELIMINAR MÁS GRANDE */
+  .btn-eliminar{
+    width:30px;
+    height:30px;
+    font-size:0.9rem;
+  }
+
+}
